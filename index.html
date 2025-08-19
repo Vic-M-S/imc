@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <section class="card">
+        <!-- Titulo -->
+        <div>
+            <h1>Calculadora de IMC</h1>
+        </div>
+        <!-- Area para pegar os dados da pessoa -->
+        <div>
+            <div>
+                <label for="altura" >Altura em Centimetros</label>
+                <input id="altura" type="number" min="100" max="250" value="">
+            </div>
+        </div>
+        <div>
+            <label for="peso" >Peso em Quilos</label>
+            <input id="peso" type="number" min="30" max="300" step="0.5">
+        </div>
+        <div>
+            <button onclick="calcularImc();">Calcular IMC</button>
+            <button onclick="calcularImc();">Imprimir</button>
+        </div>
+        <div>
+            <p><strong>Resultado IMC:</strong></p>
+            <h2 id="resultado">&nbsp;</h2>
+            <p id="classificacao">&nbsp;</p>
+        </div>
+
+    </section>
+
+    <!-- Codigo em JAVASCRIPT -->
+
+    <script>
+        //verificar se o JS esta rodando
+        console.log("Hello World!!!");
+
+        // Criar função
+        function calcularImc (){
+            console.log ("executou a função!!!");
+            let altura;
+            let peso;
+            let imc;
+            // outra maneira de criar as variaveis
+            // let altura, peso, imc;
+            altura = document.getElementById("altura").value;
+            altura = altura / 100;
+            peso = document.getElementById("peso").value;
+            imc =  peso / (altura * altura);
+            // imc = peso/(altura**2);
+            console.log(altura);
+            console.log(peso);
+            console.log(imc.toFixed(2));
+            imc=Number.parseFloat(imc.toFixed(2));
+            document.getElementById("resultado").innerHTML=imc.toLocaleString("pt-BR");
+            console.log(altura);
+            let $classificacao;
+            if(imc <= 18.5){
+                $classificacao = "<b>Baixo peso</b>";
+            }
+            else if(imc < 25){
+                $classificacao = "<b>Normal</b>";
+            }
+            else if(imc < 30){
+                $classificacao = "<b>Sobrepeso</b>";
+            }
+            else if(imc < 35){
+                $classificacao = "<b>Obesidade I</b>";
+            }
+            else if(imc < 40){
+                $classificacao = "<b>Obesidade II</b>";
+            }
+            else{$classificacao = "<b>Obesidade III</b>";}
+            document.getElementById("classificacao").innerHTML=$classificacao;
+
+        }
+
+        function imprimirAltura()
+        {
+            console.log(altura);
+        }
+        console.log(altura); 
+    </script>
+    
+</body>
+</html>
